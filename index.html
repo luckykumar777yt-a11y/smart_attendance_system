@@ -13,12 +13,11 @@
     <div class="frame logo">FA</div>
     <h1>College Attendance</h1>
     <p class="muted">Admin sign in</p>
-    <div class="panel">
-      <label>Username <input type="text" disabled></label>
-      <label>Password <input type="password" disabled></label>
-      <p class="muted">Secure sign in is added in Phase 2. Do not enter real data yet.</p>
-      <button id="previewBtn">Open design preview</button>
-    </div>
+    <form id="loginForm" class="panel">
+      <label>Username <input name="username" autocomplete="username" required></label>
+      <label>Password <input type="password" name="password" autocomplete="current-password" required></label>
+      <button type="submit">Sign in</button>
+    </form>
   </main>
 
   <div id="app" hidden>
@@ -30,9 +29,9 @@
     <!-- Dashboard -->
     <section id="dashboard" class="page">
       <h2>Dashboard</h2>
-      <label>Department <select class="dept-list" data-all="All departments"></select></label>
+      <label>Department <select id="dashDept" class="dept-list" data-all="All departments"></select></label>
       <div class="stats">
-        <div><b>—</b><span>Total students</span></div>
+        <div><b id="total">—</b><span>Total students</span></div>
         <div><b>—</b><span>Present today</span></div>
         <div><b>—</b><span>Absent today</span></div>
         <div><b id="session">—</b><span>Current session</span></div>
@@ -73,9 +72,11 @@
         <label class="check"><input type="checkbox" name="consent" required>
           The student agrees to the use of their photo and face data for attendance, and knows they can ask for deletion.</label>
         <button type="button" disabled>Capture face samples (Phase 3)</button>
-        <button type="submit">Check form</button>
+        <button type="submit">Save student</button>
         <p id="formMsg" role="status"></p>
       </form>
+      <h3>Registered students</h3>
+      <ul id="studentList" class="panel"></ul>
     </section>
 
     <!-- Departments -->
@@ -83,9 +84,8 @@
       <h2>Departments</h2>
       <ul id="deptItems" class="panel"></ul>
       <div class="panel">
-        <label>New department <input id="newDept" disabled></label>
-        <label>Academic year <input placeholder="2026-27" disabled></label>
-        <button disabled>Add department (Phase 2)</button>
+        <label>New department <input id="newDept"></label>
+        <button id="addDept">Add department</button>
       </div>
     </section>
 
@@ -105,9 +105,13 @@
         <label>Morning session <input type="time" value="09:00" disabled></label>
         <label>Afternoon session <input type="time" value="13:30" disabled></label>
         <label>Campus radius (metres) <input type="number" placeholder="Set by admin" disabled></label>
-        <button disabled>Change password (Phase 2)</button>
-      </div>
-      <button id="exitBtn">Close preview</button>
+        </div>
+      <form id="passForm" class="panel">
+        <label>Old password <input type="password" name="oldPassword" required></label>
+        <label>New password <input type="password" name="newPassword" minlength="8" required></label>
+        <button type="submit">Change password</button>
+      </form>
+      <button id="exitBtn">Sign out</button>
     </section>
 
     <nav>
@@ -119,6 +123,7 @@
     </nav>
   </div>
 
+  <script src="config.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
