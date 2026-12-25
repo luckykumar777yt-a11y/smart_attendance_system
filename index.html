@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>College Face Attendance</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Login -->
+  <main id="login" class="login">
+    <div class="frame logo">FA</div>
+    <h1>College Attendance</h1>
+    <p class="muted">Admin sign in</p>
+    <div class="panel">
+      <label>Username <input type="text" disabled></label>
+      <label>Password <input type="password" disabled></label>
+      <p class="muted">Secure sign in is added in Phase 2. Do not enter real data yet.</p>
+      <button id="previewBtn">Open design preview</button>
+    </div>
+  </main>
+
+  <div id="app" hidden>
+    <header>
+      <strong>College Attendance</strong>
+      <span id="clock" class="muted"></span>
+    </header>
+
+    <!-- Dashboard -->
+    <section id="dashboard" class="page">
+      <h2>Dashboard</h2>
+      <label>Department <select class="dept-list" data-all="All departments"></select></label>
+      <div class="stats">
+        <div><b>—</b><span>Total students</span></div>
+        <div><b>—</b><span>Present today</span></div>
+        <div><b>—</b><span>Absent today</span></div>
+        <div><b id="session">—</b><span>Current session</span></div>
+      </div>
+      <h3>Recently recognised</h3>
+      <div class="panel person">
+        <div class="frame">Photo</div>
+        <p class="muted">No student recognised yet.</p>
+      </div>
+      <h3>Recent check-ins</h3>
+      <div class="panel muted">No check-ins yet. They will appear here with photos.</div>
+      <h3>Department statistics</h3>
+      <div class="panel muted">No attendance data yet.</div>
+    </section>
+
+    <!-- Scan -->
+    <section id="scan" class="page" hidden>
+      <h2>Mark attendance</h2>
+      <div class="frame camera">Camera preview is added in Phase 3</div>
+      <div class="panel">
+        <p>Face: <span class="muted">Waiting</span></p>
+        <p>Blink check: <span class="muted">Waiting</span></p>
+        <p>Location: <span class="muted">Checked in Phase 4</span></p>
+      </div>
+      <button disabled>Start camera</button>
+    </section>
+
+    <!-- Students -->
+    <section id="students" class="page" hidden>
+      <h2>Register student</h2>
+      <form id="studentForm" class="panel">
+        <label>Student name <input name="name" required></label>
+        <label>Register number <input name="regNo" required></label>
+        <label>Department <select name="dept" class="dept-list" required></select></label>
+        <label>Academic year <input name="year" placeholder="2026-27" pattern="\d{4}-\d{2}" required></label>
+        <label>Photograph <input type="file" name="photo" accept="image/*" required></label>
+        <img id="photoPreview" alt="Selected photograph" hidden>
+        <label class="check"><input type="checkbox" name="consent" required>
+          The student agrees to the use of their photo and face data for attendance, and knows they can ask for deletion.</label>
+        <button type="button" disabled>Capture face samples (Phase 3)</button>
+        <button type="submit">Check form</button>
+        <p id="formMsg" role="status"></p>
+      </form>
+    </section>
+
+    <!-- Departments -->
+    <section id="departments" class="page" hidden>
+      <h2>Departments</h2>
+      <ul id="deptItems" class="panel"></ul>
+      <div class="panel">
+        <label>New department <input id="newDept" disabled></label>
+        <label>Academic year <input placeholder="2026-27" disabled></label>
+        <button disabled>Add department (Phase 2)</button>
+      </div>
+    </section>
+
+    <!-- Reports and settings -->
+    <section id="reports" class="page" hidden>
+      <h2>Monthly reports</h2>
+      <div class="panel">
+        <label>Month <input type="month"></label>
+        <label>Department <select class="dept-list"></select></label>
+        <button disabled>Download PDF</button>
+        <button disabled>Download Excel</button>
+        <button disabled>Share summary on WhatsApp</button>
+        <p class="muted">Reports and emails are added in Phase 6.</p>
+      </div>
+      <h2>Settings</h2>
+      <div class="panel">
+        <label>Morning session <input type="time" value="09:00" disabled></label>
+        <label>Afternoon session <input type="time" value="13:30" disabled></label>
+        <label>Campus radius (metres) <input type="number" placeholder="Set by admin" disabled></label>
+        <button disabled>Change password (Phase 2)</button>
+      </div>
+      <button id="exitBtn">Close preview</button>
+    </section>
+
+    <nav>
+      <button data-page="dashboard" class="active">Home</button>
+      <button data-page="scan">Scan</button>
+      <button data-page="students">Students</button>
+      <button data-page="departments">Depts</button>
+      <button data-page="reports">More</button>
+    </nav>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
